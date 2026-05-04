@@ -72,8 +72,27 @@ app.delete('/tasks/:id', async (req, res) => {
   res.json({ message: 'Task berhasil dihapus' });
 });
 
+const createTasksTable = async () => {
+  await pool.query(
+    `CREATE TABLE IF NOT EXISTS tasks (
+      id SERIAL PRIMARY KEY,
+      title VARCHAR(255) NOT NULL,
+      description TEXT,
+      is_completed BOOLEAN DEFAULT false,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )`
+  );
+};
+
 const PORT = 3000;
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+createTasksTable()
+  .then(() => {
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  })
+  .catch((err) => {
+    console.error('Gagal membuat tabel tasks:', err);
+    process.exit(1);
+  });

@@ -4,9 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-  "start": "node index.js",
-  "dev": "nodemon index.js"
-},
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "db:init": "psql -U postgres -d task_manager -f init.sql"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
